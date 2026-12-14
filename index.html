@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTIFACTS — манифестация желаний</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0b0b0f;
+  --bg-2: #101018;
+  --text: #e8e5df;
+  --text-dim: #a8a4b0;
+  --muted: #6e6b7a;
+  --accent: #c9a86a;
+  --border: rgba(232, 229, 223, 0.08);
+  --border-strong: rgba(232, 229, 223, 0.16);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, rgba(201, 168, 106, 0.07), transparent 62%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ---------- header ---------- */
+header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  letter-spacing: 0.35em;
+  font-weight: 500;
+  color: var(--text);
+}
+.tagline {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- layout ---------- */
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 48px 100px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  text-align: center;
+  padding: 48px 0 84px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 32px;
+}
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(40px, 6.2vw, 78px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+.lede {
+  max-width: 540px;
+  margin: 36px auto 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-dim);
+}
+
+/* ---------- ritual ---------- */
+.ritual-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 44px;
+  position: relative;
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+}
+.ritual-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 44px; right: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,106,0.55), transparent);
+}
+label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+textarea {
+  width: 100%;
+  min-height: 150px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: vertical;
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.55;
+  font-style: italic;
+}
+.ritual-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 280px;
+}
+button#manifest {
+  background: var(--accent);
+  color: #0b0b0f;
+  border: none;
+  padding: 15px 34px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+}
+button#manifest:hover {
+  background: #d9b877;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px -10px rgba(201, 168, 106, 0.55);
+}
+button#manifest:active { transform: translateY(0); }
+
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+/* ---------- artifacts ---------- */
+.artifacts { margin-top: 120px; }
+.artifacts-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.artifacts-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+}
+.count {
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+.artifact {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s;
+}
+.artifact:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+.artifact.new {
+  animation: cardIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.artifact-sigil {
+  color: var(--accent);
+  width: 100%;
+  max-width: 168px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.artifact-sigil svg { width: 100%; height: 100%; }
+.artifact-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text);
+  flex: 1;
+  word-break: break-word;
+}
+.artifact-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.artifact-date {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.artifact-remove {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  padding: 2px 8px;
+  transition: color 0.2s;
+}
+.artifact-remove:hover { color: var(--accent); }
+
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--muted);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+}
+
+/* ---------- overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 11, 15, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.overlay.active { opacity: 1; pointer-events: auto; }
+.overlay-inner {
+  text-align: center;
+  padding: 40px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.sigil-wrap {
+  width: min(300px, 70vw);
+  aspect-ratio: 1;
+  margin: 0 auto 36px;
+  color: var(--accent);
+  opacity: 0;
+  position: relative;
+}
+.sigil-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border: 1px dashed rgba(201, 168, 106, 0.22);
+  border-radius: 50%;
+  opacity: 0;
+}
+.overlay.active .sigil-wrap {
+  animation: sigilFade 0.5s ease forwards;
+}
+.overlay.active .sigil-wrap::before {
+  animation: ringIn 1.2s ease 0.3s forwards, spin 40s linear infinite;
+}
+@keyframes sigilFade { to { opacity: 1; } }
+@keyframes ringIn { to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.sigil-wrap svg { width: 100%; height: 100%; overflow: visible; }
+
+.overlay.active .sigil-wrap .line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawLine 1.7s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+@keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+.overlay.active .sigil-wrap .dot {
+  opacity: 0;
+  animation: dotIn 0.45s ease-out 1.25s forwards;
+}
+@keyframes dotIn { to { opacity: 1; } }
+
+.overlay-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s 0.9s, transform 0.6s 0.9s;
+}
+.overlay-wish {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text-dim);
+  max-width: 480px;
+  margin: 0 auto 24px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s 1.1s, transform 0.6s 1.1s;
+}
+.overlay-sub {
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s 1.3s, transform 0.6s 1.3s;
+}
+.overlay.active .overlay-text,
+.overlay.active .overlay-wish,
+.overlay.active .overlay-sub {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 768px) {
+  header { padding: 24px; }
+  .tagline { display: none; }
+  main { padding: 24px 22px 70px; }
+  .hero { padding: 28px 0 60px; }
+  .ritual-card { padding: 28px; }
+  textarea { font-size: 22px; min-height: 120px; }
+  .ritual-card::after { left: 28px; right: 28px; }
+  .artifacts { margin-top: 80px; }
+  .artifacts-head h2 { font-size: 28px; }
+  .grid { grid-template-columns: 1fr; }
+  .hint { max-width: none; }
+  button#manifest { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <div class="logo">ARTIFACTS</div>
+  <div class="tagline">манифестация желаний</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Ритуал намерения</div>
+    <h1>То, что ты<br><em>напишешь</em> —<br>станет артефактом</h1>
+    <p class="lede">Сформулируй желание в настоящем времени, от первого лица. Вселенная не знает слова «нет» — она знает только «да» и «позже».</p>
+  </section>
+
+  <section class="ritual">
+    <div class="ritual-card">
+      <label for="wish">Твоё желание</label>
+      <textarea id="wish" placeholder="Я живу в доме у моря и просыпаюсь под шум волн..."></textarea>
+      <div class="ritual-actions">
+        <span class="hint">Пиши от первого лица, в настоящем времени. Ctrl / ⌘ + Enter — манифестировать</span>
+        <button id="manifest">Манифестировать</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="artifacts">
+    <div class="artifacts-head">
+      <h2>Артефакты</h2>
+      <span class="count" id="count">0</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">Пока пусто. Первый артефакт появится здесь.</div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-inner">
+    <div class="sigil-wrap" id="overlaySigil"></div>
+    <div class="overlay-text">Желание принято</div>
+    <div class="overlay-wish" id="overlayWish"></div>
+    <div class="overlay-sub">Оно уже существует</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'artifacts_wishes_v1';
+
+  let wishes = [];
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) wishes = parsed;
+    }
+  } catch (e) { wishes = []; }
+
+  /* ---------- utils ---------- */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function hashString(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function formatDate(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  /* ---------- sigil generator ---------- */
+  function generateSigil(text, id) {
+    const hash = hashString(text + '|' + (id || ''));
+    const rng = mulberry32(hash);
+
+    const S = 220;
+    const cx = S / 2;
+    const cy = S / 2;
+    const R = 86;
+
+    // outer vertices
+    const n = 5 + Math.floor(rng() * 4); // 5–8
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+      const r = R * (0.6 + rng() * 0.32);
+      pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    }
+
+    // shuffle order
+    const order = [...Array(n).keys()];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+
+    let pathD = 'M ' + pts[order[0]][0].toFixed(2) + ' ' + pts[order[0]][1].toFixed(2);
+    for (let i = 1; i < order.length; i++) {
+      pathD += ' L ' + pts[order[i]][0].toFixed(2) + ' ' + pts[order[i]][1].toFixed(2);
+    }
+    if (rng() > 0.5) pathD += ' Z';
+
+    // inner polygon
+    const innerN = 3 + Math.floor(rng() * 4);
+    const innerPts = [];
+    for (let i = 0; i < innerN; i++) {
+      const a = (i / innerN) * Math.PI * 2 + rng() * 1.2;
+      const r = R * (0.24 + rng() * 0.22);
+      innerPts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    }
+    let innerD = 'M ' + innerPts[0][0].toFixed(2) + ' ' + innerPts[0][1].toFixed(2);
+    for (let i = 1; i < innerPts.length; i++) {
+      innerD += ' L ' + innerPts[i][0].toFixed(2) + ' ' + innerPts[i][1].toFixed(2);
+    }
+    innerD += ' Z';
+
+    // dots on outer vertices
+    let dots = '';
+    for (let i = 0; i < n; i++) {
+      const dr = (1.4 + rng() * 1.6).toFixed(2);
+      dots += '<circle class="dot" cx="' + pts[i][0].toFixed(2) + '" cy="' + pts[i][1].toFixed(2) + '" r="' + dr + '" fill="currentColor" stroke="none"/>';
+    }
+
+    return (
+      '<svg viewBox="0 0 ' + S + ' ' + S + '" fill="none" stroke="currentColor" ' +
+      'stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle class="line" cx="' + cx + '" cy="' + cy + '" r="' + R + '" opacity="0.42" stroke-width="0.8" pathLength="1"/>' +
+        '<circle class="line" cx="' + cx + '" cy="' + cy + '" r="' + (R * 0.94).toFixed(2) + '" opacity="0.18" stroke-width="0.5" pathLength="1"/>' +
+        '<path class="line" d="' + pathD + '" stroke-width="1.2" pathLength="1"/>' +
+        '<path class="line" d="' + innerD + '" stroke-width="0.8" opacity="0.55" pathLength="1"/>' +
+        dots +
+        '<circle class="dot" cx="' + cx + '" cy="' + cy + '" r="' + (2 + rng() * 1.4).toFixed(2) + '" fill="currentColor" stroke="none"/>' +
+      '</svg>'
+    );
+  }
+
+  /* ---------- render ---------- */
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  const countEl = document.getElementById('count');
+
+  function render(newId) {
+    countEl.textContent = wishes.length;
+
+    if (wishes.length === 0) {
+      empty.style.display = 'block';
+      grid.innerHTML = '';
+      return;
+    }
+    empty.style.display = 'none';
+
+    grid.innerHTML = wishes.map(function (w) {
+      const cls = (newId && w.id === newId) ? 'artifact new' : 'artifact';
+      return (
+        '<article class="' + cls + '">' +
+          '<div class="artifact-sigil">' + generateSigil(w.text, w.id) + '</div>' +
+          '<div class="artifact-text">' + escapeHtml(w.text) + '</div>' +
+          '<div class="artifact-meta">' +
+            '<span class="artifact-date">' + formatDate(w.date) + '</span>' +
+            '<button class="artifact-remove" data-id="' + escapeHtml(w.id) + '" title="Удалить">×</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  /* ---------- manifest ---------- */
+  const ta = document.getElementById('wish');
+  const manifestBtn = document.getElementById('manifest');
+  const overlay = document.getElementById('overlay');
+  const overlaySigil = document.getElementById('overlaySigil');
+  const overlayWish = document.getElementById('overlayWish');
+
+  let isManifesting = false;
+
+  function manifest() {
+    if (isManifesting) return;
+    const text = ta.value.trim();
+
+    if (!text) {
+      ta.focus();
+      ta.classList.add('shake');
+      setTimeout(function () { ta.classList.remove('shake'); }, 450);
+      return;
+    }
+
+    isManifesting = true;
+
+    const wish = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+      text: text,
+      date: new Date().toISOString()
+    };
+
+    overlaySigil.innerHTML = generateSigil(wish.text, wish.id);
+    overlayWish.textContent = '«' + wish.text + '»';
+    overlay.classList.add('active');
+
+    // save after sigil starts drawing
+    setTimeout(function () {
+      wishes.unshift(wish);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes)); } catch (e) {}
+      render(wish.id);
+      ta.value = '';
+    }, 700);
+
+    // close overlay
+    setTimeout(function () {
+      overlay.classList.remove('active');
+      isManifesting = false;
+    }, 2600);
+  }
+
+  manifestBtn.addEventListener('click', manifest);
+
+  ta.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      e.preventDefault();
+      manifest();
+    }
+  });
+
+  /* ---------- remove ---------- */
+  grid.addEventListener('click', function (e) {
+    const btn = e.target.closest('.artifact-remove');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    wishes = wishes.filter(function (w) { return w.id !== id; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes)); } catch (err) {}
+    render();
+  });
+
+  /* ---------- init ---------- */
+  render();
+})();
+</script>
+</body>
+</html>
